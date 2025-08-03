@@ -1,0 +1,9 @@
+langchain-openai
+langgraph
+langchain-community
+requests
+python-dotenv
+flask
+Flask-CORS
+fastapi
+uvicorn[standard]
