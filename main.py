@@ -1,8 +1,17 @@
 from fastapi import FastAPI, Request
 from fastapi.responses import StreamingResponse
+from fastapi.middleware.cors import CORSMiddleware
 import json, time
 
 app = FastAPI()
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["https://userled-demo.vercel.app"],
+    allow_methods=["GET"],
+    allow_headers=["*"],
+)
+
 
 def scrape_and_stream(source: str, target: str):
     # 1) Source scrape + summary
